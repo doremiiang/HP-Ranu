@@ -25,6 +25,7 @@
   // ---------- Instagram ----------
   const liked = new Set();
   const igPosts = () => IG_POSTS.map(([d, user, foto, cap, likes, com = []], k) => ({ k, user, foto, cap, likes, com, at: D(d, '12:00') }))
+    .map(p => !PART2 && DAY >= 26 && /saka|halo|lima tahun|^P(03|09|11|20|24|27|29|59)\b/i.test(p.foto + ' ' + p.cap) ? { ...p, foto: 'Tidak dapat dimuat' } : p)
     .filter(p => shown(p.at)).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
   const card = p => `<div class="post"><button class="phd" data-u="${p.user}">${av(p.user, 'ig')}<b>${p.user}</b></button>
     <div class="img"><img src="${img(p.foto)}" alt=""></div>
@@ -53,7 +54,7 @@
   }
   function instagram() {
     let stories = IG_STORIES.map(([d, user, foto, text]) => ({ user, foto, text, at: D(d, '09:00') })).filter(s => shown(s.at) && now() - new Date(s.at) < 864e5);
-    if (DAY >= 26) stories = [...new Set(IG_STORIES.map(s => s[1]))].filter(u => u !== 'ranuadiwangsa').map(user => ({ user, foto: '', text: 'Story ini tidak tersedia', at: D(DAY, '09:00') }));
+    if (!PART2 && DAY >= 26) stories = [...new Set(IG_STORIES.map(s => s[1]))].filter(u => u !== 'ranuadiwangsa').map(user => ({ user, foto: '', text: 'Story ini tidak tersedia', at: D(DAY, '09:00') }));
     const el = page('insta', `<span class="logo">Instagram</span><span class="igact">${IG.heart}${IG.send}</span>`,
       `<div class="stories"><button class="story" data-u="ranuadiwangsa"><div class="ring none"><div>${av('r', 'ig big')}</div></div><span>Cerita Anda</span><i class="plus">+</i></button>${stories.map((s, i) => `<button class="story" data-s="${i}"><div class="ring"><div>${av(s.user, 'ig big')}</div></div><span>${s.user}</span></button>`).join('')}</div>` +
       igPosts().map(card).join(''), { footer: igBar('home') });

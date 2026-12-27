@@ -51,7 +51,14 @@
     },
     settings() {
       const rows = list => `<div class="list">${list.map(([c, t, v = '']) => `<div class="row"><div class="sicon" style="background:${c}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></svg></div><div class="rt"><div class="r1">${t}<span>${v}</span></div></div>${CHEV}</div>`).join('')}</div>`;
-      page({ big: 'Pengaturan', body: `<div class="list"><div class="row"><div class="rt"><div class="r1" style="font-size:20px">Ranu</div><div class="r2">Akun Apple, iCloud, dan lainnya</div></div>${CHEV}</div></div>` + rows([['#ff9500','Mode Pesawat'],['#007aff','Wi-Fi','Rumah'],['#007aff','Bluetooth','Nyala'],['#34c759','Seluler']]) + rows([['#ff3b30','Notifikasi'],['#8e8e93','Umum'],['#34c759','Baterai','75%'],['#5856d6','Durasi Layar','iPad Saka 1 j']]) });
+      const el = page({ big: 'Pengaturan', body: `<div class="list"><div class="row"><div class="rt"><div class="r1" style="font-size:20px">Ranu</div><div class="r2">Akun Apple, iCloud, dan lainnya</div></div>${CHEV}</div></div>` + rows([['#ff9500','Mode Pesawat'],['#007aff','Wi-Fi','Rumah'],['#007aff','Bluetooth','Nyala'],['#34c759','Seluler']]) + rows([['#ff3b30','Notifikasi'],['#8e8e93','Umum'],['#34c759','Baterai','75%'],['#5856d6','Durasi Layar','iPad Saka 1 j']]) });
+      const box = (el.querySelector('.body') || el).appendChild(document.createElement('div'));
+      const btn = (id, t, c) => `<button class="row" data-r="${id}" style="width:100%"><span class="rt" style="color:${c};text-align:center">${t}</span></button>`;
+      const draw = ask => {
+        box.innerHTML = `<div class="list">${ask ? '<div class="row"><div class="rt">Hapus semua progres dan mulai dari awal?</div></div>' + btn('ya', 'Ya, reset', '#ff3b30') + btn('batal', 'Batal', '#007aff') : btn('tanya', 'Reset Progress', '#ff3b30')}</div>`;
+        box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => b.dataset.r === 'ya' ? location.replace(location.pathname + '?reset') : draw(b.dataset.r === 'tanya'));
+      };
+      draw(false);
     },
     phone(calls) {
       const el = page({ cls: 'notepage', back: 'Edit', big: 'Terkini', body: `<div class="list">${calls.map((c, i) => row(i, c[0], 'seluler', c[1])).join('')}</div>` });
