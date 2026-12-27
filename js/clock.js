@@ -11,7 +11,7 @@
     const time = d.toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit", hour12:false });
     const date = d.toLocaleDateString("id-ID", { weekday:"short", day:"numeric", month:"short" }).replace(",", "");
     if (statusTime) statusTime.textContent = time;
-    if (lockTime) lockTime.textContent = time;
+    if (lockTime) lockTime.textContent = time.replace(".", ":");
     if (lockDate) lockDate.textContent = date;
     if (month) month.textContent = d.toLocaleDateString("id-ID", { month:"long" }).toUpperCase();
     if (day) day.textContent = d.getDate();

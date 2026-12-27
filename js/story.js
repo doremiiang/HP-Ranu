@@ -19,6 +19,7 @@
     const chatId = b.dataset.chat || b.dataset.openChat;
     if (chatId) { open = chatId; if (open === 'nanda') { STORY.read = STORY.ch; saveStory(); } }
   }, true);
+  screen.addEventListener('click', e => { if (e.target.closest('[data-chat="nanda"],[data-open-chat="nanda"]')) { STORY.read = STORY.ch; saveStory(); } }, true);
   const leave = () => {
     if (DAY >= 26 && open && !chatPending(open)) { STORY.x[open] = DAY; saveStory(); trim(CHATS.find(c => c.id === open), DAY); }
     open = null;
