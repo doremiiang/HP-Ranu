@@ -41,7 +41,7 @@
       draw();
     },
     clock() {
-      const al = [['06.00','Mas bangun',1],['11.30','Jemput Saka',1],['05.45','INI BENERAN',0],['19.58','Alarm',1]];
+      const al = [['—','Mas bangun',1],['—','Jemput Saka',1],['—','INI BENERAN',0],['19.58','Alarm',1]];
       page({ cls: 'dark-app', back: 'Edit', big: 'Alarm', body: `<div class="sectionh">Lainnya</div><div class="list">${al.map(([t, l, on]) => `<div class="row alarm"><div class="rt"><div class="at" style="${on ? '' : 'color:#8e8e93'}">${t}</div><div class="r2">${l}</div></div><i class="sw ${on ? 'on' : 'off'}"></i></div>`).join('')}</div>` });
     },
     weather() {
@@ -66,13 +66,13 @@
     },
     health() {
       const lost = DAY >= 21, bars = (col, v) => `<div style="display:flex;gap:8px;align-items:flex-end;height:60px;margin-top:10px">${v.map((x, i) => `<i style="flex:1;height:${lost && i > 4 ? 3 : x}%;background:${col};border-radius:3px"></i>`).join('')}</div>`;
-      page({ cls: 'healthapp', big: 'Ringkasan', body: `<div class="sectionh">Favorit</div><div class="hcard"><b style="color:#ff9500">Langkah</b><p>${lost ? 0 : '4.200'} langkah</p>${bars('#ff9500', [60,75,50,90,65,70,55])}</div><div class="hcard"><b style="color:#5e5ce6">Tidur</b><p>${lost ? 'Belum ada data' : '6 j 10 mnt'}</p>${bars('#5e5ce6', [70,60,80,65,75,50,68])}</div>` });
+      page({ cls: 'healthapp', big: 'Ringkasan', body: `<div class="sectionh">Favorit</div><div class="hcard"><b style="color:#ff9500">Langkah</b><p>${lost ? 0 : '—'} langkah</p>${bars('#ff9500', [60,75,50,90,65,70,55])}</div><div class="hcard"><b style="color:#5e5ce6">Tidur</b><p>${lost ? '—' : '—'}</p>${bars('#5e5ce6', [70,60,80,65,75,50,68])}</div>` });
     },
     findmy(list) {
       page({ cls: 'findapp', body: `<svg class="fm-map" viewBox="0 0 160 160" preserveAspectRatio="xMidYMid slice"><rect width="160" height="160" fill="#dcead2"/><path d="M-10 110L170 50M40 -10L110 170" stroke="#fff" stroke-width="9"/>${DAY < 21 ? '<circle cx="80" cy="80" r="8" fill="#007aff" stroke="#fff" stroke-width="3"/>' : ''}</svg><div class="fm-sheet"><div class="fm-grab"></div><div class="fm-h">Orang</div>${list.map(p => `<div class="fm-row"><div class="rt"><b>${p[0]}</b><span>${p[2]}</span></div></div>`).join('')}</div>` });
     },
     music() {
-      page({ cls: 'music', big: 'Lagu yang Disukai', body: `<div class="list">${[1,2,3,4,5].map(i => `<div class="row song"><div class="sart"></div><div class="rt"><div class="r1">Lagu ${i}</div><div class="r2">Lngshot</div></div></div>`).join('')}</div>` });
+      page({ cls: 'music', big: 'Lagu yang Disukai', body: `<div class="list">${APPS.music.map(([j, a]) => `<div class="row song"><div class="sart"></div><div class="rt"><div class="r1">${j}</div><div class="r2">${a}</div></div></div>`).join('')}</div>` });
     },
   };
   document.addEventListener('app:open', () => {

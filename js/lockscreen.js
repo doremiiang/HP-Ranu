@@ -53,6 +53,9 @@
     if (entered.length === 4) window.setTimeout(checkPasscode, 120);
   }
 
+  // ditunda: main.js menyembunyikan Home saat dimuat
+  if (STORY.skip) document.addEventListener('DOMContentLoaded', () => { delete STORY.skip; saveStory(); unlockPhone(); lockScreen.style.display = passcodeScreen.style.display = 'none'; });
+
   // swipe ke atas bisa dari mana saja di Lock Screen
   lockScreen.addEventListener("pointerdown", event => { startY = event.clientY; });
   lockScreen.addEventListener("pointerup", event => {

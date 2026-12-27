@@ -2,8 +2,8 @@
   const win = document.getElementById('appWindow'), root = document.getElementById('chatRoot');
   const screen = document.querySelector('.phone-screen');
   let save = { seen: {}, ans: {}, sent: {} }, current = null, last = '', tab = 'chats', typingBox = null, opened = 0;
-  try { save = Object.assign(save, JSON.parse(localStorage.getItem('ranu:chat'))); } catch (e) {}
-  const store = () => { try { localStorage.setItem('ranu:chat', JSON.stringify(save)); } catch (e) {} };
+  try { save = Object.assign(save, JSON.parse(localStorage.getItem(CHATKEY))); } catch (e) {}
+  const store = () => { try { localStorage.setItem(CHATKEY, JSON.stringify(save)); } catch (e) {} };
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const hm = t => new Date(t).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
 
@@ -24,7 +24,7 @@
   }
   // Pesan Ranu di bab ini belum terkirim: pembaca mengetuk kolom pesan, Ranu yang "mengetik".
   // Balasan sesudahnya baru masuk setelah terkirim. show = kapan pesan muncul, t = jam yang tertulis.
-  const sinceDay = STORY.ch ? STORY_DAYS[STORY.ch - 1] : -1;
+  const sinceDay = STORY.ch ? STORY_DAYS[STORY.ch - 1] : PART2 ? 0 : -1;
   const from = Date.parse(D(sinceDay, '23:59')), to = Date.parse(D(DAY, '23:59'));
   function gate(chat, list) {
     let release = 0, blocked = false;
@@ -48,7 +48,7 @@
   const flash = (c, m) => {
     const key = c.id + ':' + m.t;
     save.ghost = save.ghost || {};
-    if (!save.ghost[key]) { save.ghost[key] = +now(); store(); }
+    if (!save.ghost[key]) { save.ghost[key] = +now(); store(); if (PART2 ? false : DAY >= 21) window.freezeUntil = Date.now() + 8000; }
     return +now() - save.ghost[key] < 2500;
   };
   // pesan Ranu yang sedang menunggu diketik (hanya kalau pesan sebelumnya sudah masuk)
@@ -62,7 +62,7 @@
   const HUE = ['#c2556b', '#3b7dd8', '#2a9d8f', '#d9822b', '#7a5cc7', '#4c956c', '#b5651d', '#5c6bc0'];
   const hue = n => HUE[[...n].reduce((a, x) => a + x.codePointAt(0), 0) % HUE.length];
   const av = c => c.foto ? `<img class="av" src="${c.foto}" alt="">` : `<span class="av" style="background:${hue(c.name)};color:#fff">${esc(c.name[0])}</span>`;
-  const GRUP = ['kecil', 'adiwangsa', 'karsa', 'tk', 'tim'];
+  const GRUP = ['kecil', 'adiwangsa', 'karsa', 'tk', 'tim', 'pojok', 'geng'];
   // stiker, foto, video, dan voice note tampil sebagai media, bukan teks dalam kurung
   function isi(t) {
     if (/^(\[stiker[^\]]*\]\s*)+$/.test(t)) return `<span class="stk">${t.includes('nangis') ? '😭' : ['🪐', '🚀', '⭐'].slice(0, t.match(/\[/g).length).join('')}</span>`;
@@ -93,11 +93,11 @@
     return head('Panggilan', `${ic('M4 4l16 16M20 4L4 20')}${ic('M12 5v14M5 12h14')}`) + `<div class="wa-list wa-call-list">${done.map(x => `<button class="wa-call-row" data-call="${esc(x.name)}"><span class="wa-call-avatar">${esc(x.name[0])}</span><span class="wa-call-detail"><b>${esc(x.name)}</b><small class="${x.missed?'missed':''}">${x.missed?'Panggilan tak terjawab':x.direction==='in'?'Panggilan masuk':'Panggilan keluar'}${x.duration ? ' · ' + esc(x.duration) : ''}</small></span><time>${hm(x.at)}</time><span class="wa-call-icon">${ic('M6 3l3 5-2 2c1 3 4 6 7 7l2-2 5 3-2 3C10 22 2 14 3 5z')}</span></button>`).join('') || '<p class="wa-empty">Belum ada panggilan</p>'}</div>` + tabs();
   }
   function communities() {
-    const groups = [['Keluarga Kecil','kecil','Ayah, Papa, dan Saka'],['Keluarga Adiwangsa','adiwangsa','Keluarga Ranu'],['Keluarga Kwon','karsa','Keluarga Oris'],['TK B Matahari','tk','Grup kelas Saka'],['Tim Proyek','tim','Pekerjaan']];
+    const groups = window.GROUPS || [['Keluarga Kecil','kecil','Ayah, Papa, dan Saka'],['Keluarga Adiwangsa','adiwangsa','Keluarga Ranu'],['Keluarga Kwon','karsa','Keluarga Oris'],['TK B Matahari','tk','Grup kelas Saka'],['Tim Proyek','tim','Pekerjaan']];
     return head('Komunitas', `${ic('M12 5v14M5 12h14')}`) + `<div class="wa-community"><div class="wa-community-banner">${ic('M3 8h18v12H3zM8 8V5h8v3')}<span><b>Komunitas</b><small>Satukan grup yang saling terhubung</small></span></div><h3>Grup</h3>${groups.map(([name,id,sub])=>`<button class="wa-community-row" data-open-chat="${id}"><span class="wa-community-avatar">${esc(name[0])}</span><span><b>${esc(name)}</b><small>${esc(sub)}</small></span><span class="wa-chevron">›</span></button>`).join('')}</div>` + tabs();
   }
   function list() {
-    const rows = CHATS.map(c => ({ c, m: visible(c).pop(), n: unread(c) })).filter(r => r.m)
+    const rows = CHATS.map(c => ({ c, m: visible(c).pop() || (pending(c) ? { t: +now(), text: '' } : null), n: unread(c) })).filter(r => r.m)
       .sort((a, b) => (b.c.pin || 0) - (a.c.pin || 0) || b.m.t - a.m.t);
     return `<div class="wa-head"><h1>Chat</h1>${ic('M10 4a6 6 0 100 12 6 6 0 000-12zm4.500 10.500L20 20')}${ic('M4 20l1-4L16 5l3 3L8 19z')}</div><input class="wa-search" type="search" placeholder="Cari" aria-label="Cari chat"><div class="wa-list">` + rows.map(({ c, m, n }) =>
       `<button class="wa-row" data-chat="${c.id}">${av(c)}
@@ -168,8 +168,10 @@
     const fresh = CHATS.filter(c => !c.mute).flatMap(c => visible(c).filter(m => m.from !== 'me' && m.show > (save.seen[c.id] || 0)).map(m => ({ c, m })))
       .sort((a, b) => b.m.t - a.m.t);
     badge.textContent = fresh.length; badge.hidden = !fresh.length;
-    const html = fresh.slice(0, 3).map(f => card(f.c, f.m)).join('');
-    if (html !== lockHtml) document.querySelector('.notifications').innerHTML = lockHtml = html;
+    const html = !STORY.ch && window.LOCK0 ? window.LOCK0 : fresh.slice(0, 3).map(f => card(f.c, f.m)).join('');
+    const ev = PART2 ? (APPS.calendar.find(r => r[1] === 'H+' + DAY) || [])[0] : (CALENDAR.find(r => r[0] === DAY) || [])[1];
+    const agenda = ev && !(!STORY.ch && window.LOCK0) ? `<article class="notification"><div class="notification-header"><span>KALENDER</span><span>hari ini</span></div><strong>Calendar</strong><p>${ev}</p></article>` : '';
+    if (agenda + html !== lockHtml) document.querySelector('.notifications').innerHTML = lockHtml = agenda + html;
     const unlocked = document.getElementById('lockScreen').classList.contains('unlocked');
     const inc = fresh.find(f => f.m.show > since && !(f.c.id === current && !win.hidden));
     since = +now();
@@ -204,6 +206,24 @@
     const c = CHATS.find(x => x.id === current), m = c && pending(c);
     if (!m || (typingBox && typingBox.isConnected)) return;
     typingBox = root.querySelector('.wa-reply');
+    const ragu = PART2 && ({ '56:Ulang': '•••', '74:Minum dulu': 'Kebiasaan, Sayang' })[DAY + ':' + m.text];
+    if (ragu) return hapus(typingBox, ragu, () => kirim(c, m));
+    kirim(c, m);
+  }
+  function hapus(box, teks, lanjut) {
+    box.innerHTML = '<div class="kfield"></div>';
+    const field = box.firstChild, chars = [...teks];
+    let n = 0, arah = 1, ulang = teks === '•••' ? 3 : 1;
+    const step = () => {
+      if (!box.isConnected) return;
+      n += arah; field.textContent = chars.slice(0, n).join('');
+      if (n >= chars.length) { arah = -1; return setTimeout(step, 1400); }
+      if (n <= 0) { if (!--ulang) return setTimeout(() => box.isConnected && lanjut(), 900); arah = 1; return setTimeout(step, 600); }
+      setTimeout(step, arah > 0 ? 110 : 70);
+    };
+    step();
+  }
+  function kirim(c, m) {
     typeOut(root, typingBox, m.text, () => { save.sent[m.pending] = +now(); store(); typingBox = null; last = ''; tick(); });
   }
   toast.addEventListener('click', e => {

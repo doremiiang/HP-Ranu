@@ -157,7 +157,7 @@ const P2={
     [
      22,
      "Bapak",
-     "Nanti kamu lihat ya, Le"
+     "Nanti kamu lihat ya, Tong"
     ]
    ]
   },

@@ -1,7 +1,8 @@
 // Telepon layar penuh: T03 (Day +21) dan T06 (nomor tak dikenal)
 (() => {
+  if (PART2) return;
   const screen = document.querySelector('.phone-screen');
-  const cfg = DAY === 21 ? { key: 't3', find: 'Lihat aku dulu', wait: 8 } : DAY === 27 ? { key: 't6', find: 'Aku yang waktu itu', wait: 40 } : null;
+  const cfg = DAY === 21 ? { key: 't3', find: 'Lihat aku dulu', wait: 8 } : DAY === 23 ? { key: 't6', find: 'Aku yang waktu itu', wait: 40 } : null;
   if (!cfg || STORY[cfg.key]) return;
   const row = APPS.phone.find(r => r[2].includes(cfg.find));
   if (!row) return;
@@ -9,7 +10,7 @@
   const ring = () => {
     const el = document.createElement('div');
     el.className = 'incoming';
-    el.innerHTML = `<small>Panggilan masuk</small><h2>${row[0]}</h2><div class="lines"></div><div class="btns"><button class="no">Tolak</button><button class="yes">Terima</button></div>`;
+    el.innerHTML = `<small>${cfg.key === 't6' ? 'Nomor tidak dikenal' : 'Panggilan masuk'}</small><h2>${row[0]}</h2><div class="lines"></div><div class="btns"><button class="no">Tolak</button><button class="yes">Terima</button></div>`;
     screen.appendChild(el);
     const buzz = setInterval(() => navigator.vibrate?.([400, 200, 400]), 1800);
     el.querySelector('.no').onclick = () => { clearInterval(buzz); el.remove(); idle = 0; };
