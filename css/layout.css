@@ -1,0 +1,14 @@
+.lcari{flex:none;display:block;box-sizing:border-box;width:calc(100% - 32px);margin:0 16px 12px;padding:8px 12px;border:0;border-radius:10px;background:rgba(120,120,128,.14);font:16px inherit;color:inherit}
+.ltabs{display:flex;flex:none;padding:6px 0 26px;border-top:1px solid rgba(120,120,128,.25)}
+.kw .ltabs button{flex:1;min-width:0;width:auto;padding:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:0;background:none;color:#8e8e93;font-size:11px}
+.ltabs i{display:block;font:22px/26px sans-serif}
+.kw .ltabs button.on{color:#007aff}.kw.dark-app .ltabs button.on{color:#ff9f0a}
+.lsw{font-size:64px;font-weight:200;text-align:center;padding:60px 0 40px;font-variant-numeric:tabular-nums}
+.kw .lgo{text-align:center!important;padding:0!important;display:block;margin:auto;width:86px;height:86px;border-radius:50%;border:0;background:#0a3a18!important;color:#30d158!important;font-size:17px}
+.lmini{display:flex;flex:none;justify-content:space-between;align-items:center;margin:0 10px 28px;padding:12px 16px;border-radius:14px;background:#eee;color:#000}
+.lmini[hidden],.list>.row[hidden]{display:none!important}
+.lmini button{border:0;background:none;font-size:18px}
+.lfoot{flex:none;text-align:center;font-size:12px;color:#8e8e93;padding:10px 0 28px}
+.music .song:nth-child(n) .sart{background:linear-gradient(135deg,#fa2d48,#5856d6)}
+.music .song:nth-child(even) .sart{background:linear-gradient(135deg,#0a84ff,#30d158)}
+.lalt:empty{display:none}.body [hidden]{display:none!important}
