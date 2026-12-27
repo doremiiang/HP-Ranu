@@ -149,3 +149,8 @@ Catatan: WhatsApp saat ini tiga tab (Panggilan, Komunitas, Chat).
 
 ## Pembaruan 29
 - Satu halaman (index.html) untuk Part 1 dan 2. Tersisa: perombakan layout per app, foto asli.
+
+## Pembaruan 30
+- Repo: https://github.com/doremiiang/HP-Ranu. Sumber: Foundation v7, draf 16.
+- Reset Progress ada di Pengaturan. Hasil diinginkan: edit langsung repo lalu commit.
+- Berikutnya: rombak layout semua app ala HP-Kino, audit isi per bab, tes penuh.

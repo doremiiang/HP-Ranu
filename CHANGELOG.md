@@ -1,3 +1,13 @@
+## Pembaruan 30 (27 Des 2026)
+
+**Perubahan**
+- Pengaturan > Reset Progress (dengan konfirmasi), memakai jalur yang sama dengan `?reset`.
+- Day +26: postingan Instagram yang memuat Saka tidak dapat dimuat.
+- Perbaikan: Story di Part 2 tidak lagi ikut jadi "Story ini tidak tersedia".
+
+**Belum**
+- Rombak layout semua app, audit isi per bab, wallpaper Part 2, tes penuh sampai ending, commit ke GitHub.
+
 ## Pembaruan 29 (27 Des 2026)
 
 **Perubahan**
