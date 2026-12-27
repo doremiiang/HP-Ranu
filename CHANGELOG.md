@@ -1,3 +1,24 @@
+## Pembaruan 34 (27 Des 2026)
+
+**Perubahan**
+- Tab bawah WhatsApp: Pembaruan, Panggilan, Komunitas, Chats (badge jumlah chat belum dibaca), Setelan. Pembaruan dan Setelan hanya tampilan.
+- Status bar (kedua part): sinyal dua baris, jam tebal, baterai isi tanpa angka. Angka hanya muncul saat anomali baterai beku (petunjuk cerita).
+- Lockscreen: "Ranu" kiri atas, ikon gembok, tanggal pendek, jam tinggi, ikon senter dan kamera baru.
+
+**Cek:** angka baterai saat anomali; isi tab Pembaruan/Setelan diperlukan atau tidak; tampilan di HP asli.
+**Berikutnya:** menunggu cek dari pemilik.
+
+## Pembaruan 33 (27 Des 2026)
+
+**Perubahan**
+- Ruang chat WhatsApp mengikuti screenshot: header dengan nama anggota, tombol video, banner enkripsi, balon terkirim hijau, nama pengirim di dalam balon, avatar dan ekor di pesan terakhir tiap kelompok, "Hari ini", bar input baru.
+- Wallpaper chat: whatsapp1.jpg (sebelum koma), whatsapp2.jpg (sesudah).
+- Foto: "oris with mawar" (chat), "pap oris imut" (Pap manyun), "wildan bikin lagu" (post Layar penuh track), "wildan di studio" (post Mixer, jam 4 pagi). Cerita tidak diubah.
+- lockscreen2/homescreen2 sudah terpasang sebelumnya.
+
+**Cek:** kecocokan penempatan foto; foto mawar di chat (belum dites visual); tampilan di HP asli.
+**Berikutnya:** menunggu cek; opsi: foto "wildan producer" untuk post lain.
+
 ## Pembaruan 32 (27 Des 2026)
 
 **Perubahan**
