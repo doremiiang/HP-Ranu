@@ -157,3 +157,6 @@ Catatan: WhatsApp saat ini tiga tab (Panggilan, Komunitas, Chat).
 
 ## Pembaruan 31
 - Layout sebagian selesai (lihat CHANGELOG). Berikutnya: YouTube, Lacak, Kesehatan, lalu WhatsApp, Instagram, X, Foto; audit isi; tes sampai ending.
+
+## Pembaruan 32
+- Ruang chat WhatsApp mengikuti foto referensi; tulisan "Chats"; angka baterai di dalam ikon.

@@ -1,3 +1,12 @@
+## Pembaruan 32 (27 Des 2026)
+
+**Perubahan**
+- WhatsApp: judul dan tab jadi "Chats"; ruang chat ala foto referensi (header kapsul, jam di dalam balon, ekor balon, pil tanggal, tombol +, kamera, mik).
+- Status bar: angka baterai di dalam ikon.
+
+**Belum**
+- Wallpaper ruang chat, angka belum dibaca di tombol kembali, ikon stiker. Layout app lain.
+
 ## Pembaruan 31 (27 Des 2026)
 
 **Perubahan**
