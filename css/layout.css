@@ -87,3 +87,16 @@
 #chatRoot .wa-tabs svg{width:26px;height:26px}
 #chatRoot .wa-tabs .on[data-tab=chats] svg{fill:#000;stroke:#000}
 #chatRoot .wa-tabs i{position:absolute;top:-4px;left:calc(50% + 5px);min-width:18px;padding:1px 4px;border-radius:9px;background:#1daa61;color:#fff;font:600 11px/16px sans-serif}
+
+/* balon ala iOS, jam lockscreen condensed, pintasan bawah, baterai tanpa angka */
+.wa-msgs .km .bub,.wa-msgs .km .bub.me{border-radius:18px!important}
+.wa-msgs .km.tail .bub::after{width:14px;height:17px;left:-6px;bottom:0;clip-path:path("M14 0H6C6 9 4 13 0 16C5 18 10 16 14 12Z")}
+.wa-msgs .km.tail .bub.me::after{left:auto;right:-6px;clip-path:path("M0 0H8C8 9 10 13 14 16C9 18 4 16 0 12Z")}
+@font-face{font-family:"LockDigit";src:url("../assets/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2");font-display:swap}
+.lock-clock h1{font-family:"LockDigit","Arial Narrow",sans-serif;font-size:152px;line-height:.95;letter-spacing:0;transform:none}
+.lock-shortcuts{position:absolute;left:0;right:0;bottom:34px;padding:0 38px}
+.lock-shortcuts button{width:58px;height:58px}
+.lock-shortcuts button svg{width:30px;height:30px}
+.phone-screen .status-icons .battery.beku{justify-content:flex-start;background:transparent!important;border-color:currentColor}
+.status-icons .battery.beku::before{content:""}
+.status-icons .battery.beku .bpct{display:none}
