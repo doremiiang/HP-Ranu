@@ -9,7 +9,7 @@
     if (window.freezeUntil > Date.now()) return;
     const d = now();
     const time = d.toLocaleTimeString("id-ID", { hour:"2-digit", minute:"2-digit", hour12:false });
-    const date = d.toLocaleDateString("id-ID", { weekday:"long", month:"long", day:"numeric" });
+    const date = d.toLocaleDateString("id-ID", { weekday:"short", day:"numeric", month:"short" }).replace(",", "");
     if (statusTime) statusTime.textContent = time;
     if (lockTime) lockTime.textContent = time;
     if (lockDate) lockDate.textContent = date;
@@ -23,6 +23,9 @@
     let b = document.querySelector('.bpct');
     if (!b) { document.querySelector('.status-icons .battery').insertAdjacentHTML('beforeend', '<em class="bpct"></em>'); b = document.querySelector('.bpct'); }
     b.textContent = pct;
+    // tampilan normal tanpa angka; saat anomali beku angkanya muncul (petunjuk cerita)
+    b.parentNode.classList.toggle('beku', beku);
+    b.parentNode.style.setProperty('--isi', pct + '%');
   }
   updateClock();
   setInterval(updateClock, 1000);

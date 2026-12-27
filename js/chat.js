@@ -88,7 +88,18 @@
     communities: 'M3 5h18v12H8l-5 4zM8 9h8M8 13h5',
     chats: 'M4 5h16v11H9l-5 4z'
   };
-  const tabs = () => `<nav class="wa-tabs">${[['calls','Panggilan'],['communities','Komunitas'],['chats','Chats']].map(([k,v]) => `<button data-tab="${k}" class="${tab===k?'on':''}">${ic(TAB_ICON[k])}<span>${v}</span></button>`).join('')}</nav>`;
+  const NAV = [
+    ['', 'Pembaruan', 'M12 3a9 9 0 11-7.5 14L3 21l4-1.500A9 9 0 0012 3zM12 8a4 4 0 100 8 4 4 0 000-8z'],
+    ['calls', 'Panggilan', 'M6 3l3 5-2 2c1 3 4 6 7 7l2-2 5 3-2 3C10 22 2 14 3 5z'],
+    ['communities', 'Komunitas', 'M12 6a3 3 0 100 6 3 3 0 000-6zM7 19v-1a5 4 0 0110 0v1zM5 8a2 2 0 100 4 2 2 0 000-4zM19 8a2 2 0 100 4 2 2 0 000-4zM2 18a3.500 3.500 0 014-3.500M22 18a3.500 3.500 0 00-4-3.500'],
+    ['chats', 'Chats', 'M9 4c-4 0-7 2.500-7 6 0 2 1 3.500 2.500 4.500L4 18l4-2h1c4 0 7-2.500 7-6s-3-6-7-6zM18 8.500c2.500 1 4 3 4 5 0 1.500-.700 2.800-2 3.800l.500 2.700-3-1.500c-2.500.500-5-.200-6.500-1.500 4-.500 7.500-3.500 7-8.500z'],
+    ['', 'Setelan', 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 10a2 2 0 100 4 2 2 0 000-4zM14 12h7M11 10.300L7.500 4.300M11 13.700l-3.500 6']
+  ];
+  // Pembaruan dan Setelan hanya tampilan: belum punya halaman
+  const tabs = () => {
+    const n = CHATS.filter(c => !c.mute && unread(c)).length;
+    return `<nav class="wa-tabs">${NAV.map(([k, v, d]) => `<button ${k ? `data-tab="${k}"` : 'aria-disabled="true"'} class="${k && tab === k ? 'on' : ''}">${ic(d)}<span>${v}</span>${k === 'chats' && n ? `<i>${n}</i>` : ''}</button>`).join('')}</nav>`;
+  };
   const head = (title, actions='') => `<div class="wa-head"><h1>${title}</h1><div class="wa-actions">${actions}</div></div>`;
   function calls() {
     const done = CALLS.filter(x => Date.parse(x.at) <= +now()).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));

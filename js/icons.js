@@ -28,5 +28,6 @@
   setInterval(() => { pasang('clock'); pasang('calendar'); }, 1000);
 
   const s = SVGLIB.STATUS;
-  document.querySelector('.status-icons').innerHTML = s.signal + s.wifi + '<span class="battery"></span>';
+  const sinyal = '<svg viewBox="0 0 18 12">' + [0, 1, 2, 3].map(i => `<g opacity="${i < 2 ? 1 : .35}"><rect x="${i * 4.6}" y="${7 - i * 2.3}" width="3.2" height="${1.6 + i * 2.3}" rx="1"/><rect x="${i * 4.6}" y="9.4" width="3.2" height="2.6" rx="1"/></g>`).join('') + '</svg>';
+  document.querySelector('.status-icons').innerHTML = sinyal + s.wifi + '<span class="battery"></span>';
 })();
