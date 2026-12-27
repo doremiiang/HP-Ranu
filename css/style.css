@@ -1,0 +1,74 @@
+:root {
+  --design-width: 417;
+  --design-height: 876;
+  --ink: #000;
+  --sub: #8e8e93;
+  --line: #e5e5ea;
+  --bg: #f2f2f7;
+  --card: #fff;
+  --wa: #25D366;
+  --wa-dark: #075E54;
+  --blue: #007aff;
+  --red: #ff3b30;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Pretendard Variable", Pretendard, "Helvetica Neue", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; }
+body {
+  overflow: hidden;
+  background: #111;
+  color: #fff;
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea {
+  font: inherit;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  top: env(safe-area-inset-top);
+  bottom: env(safe-area-inset-bottom);
+  overflow: hidden;
+}
+#deviceGroup {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 393px;
+  transform: translate(-50%, -50%) scale(var(--device-scale, 1));
+  transform-origin: center center;
+}
+#phone { width: 393px; height: 852px; }
+
+/* Stacked layers ala HP-Kino */
+#layers, #exits {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#layers > .layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+#toasts {
+  position: absolute;
+  top: 58px;
+  left: 12px;
+  right: 12px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.phone-screen { touch-action: pan-y; }
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  #stage { top: calc(env(safe-area-inset-top) + 8px); bottom: calc(env(safe-area-inset-bottom) + 30px); }
+}
+/* mode layar penuh (pilihan di Pengaturan, ala HP-Kino); ukuran diatur js/main.js */
+html.full #deviceGroup, html.full #phone { width: var(--full-w); height: var(--full-h); }
+html.full .phone-frame { padding: 0; border-radius: 0; box-shadow: none; }
+html.full .phone-screen, html.full .app-window { border-radius: 0; }
