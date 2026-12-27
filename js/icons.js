@@ -27,7 +27,8 @@
   // jam dan kalender ikut waktu cerita
   setInterval(() => { pasang('clock'); pasang('calendar'); }, 1000);
 
-  const s = SVGLIB.STATUS;
-  const sinyal = '<svg viewBox="0 0 18 12">' + [0, 1, 2, 3].map(i => `<g opacity="${i < 2 ? 1 : .35}"><rect x="${i * 4.6}" y="${7 - i * 2.3}" width="3.2" height="${1.6 + i * 2.3}" rx="1"/><rect x="${i * 4.6}" y="9.4" width="3.2" height="2.6" rx="1"/></g>`).join('') + '</svg>';
-  document.querySelector('.status-icons').innerHTML = sinyal + s.wifi + '<span class="battery"></span>';
+  // status bar: SVG yang sama dengan HP-Kino
+  const ST_SIGNAL = '<svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>';
+  const ST_WIFI = '<svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3C13.5 1.5 10.9.4 8 .4S2.5 1.5.5 3.4l1.2 1.3C3.4 3.1 5.6 2.2 8 2.2zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3C11.6 4.7 9.9 4 8 4s-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4zM8 9.4c.5 0 1 .2 1.3.5L8 11.6 6.7 9.9c.3-.3.8-.5 1.3-.5z"/></svg>';
+  document.querySelector('.status-icons').innerHTML = ST_SIGNAL + ST_WIFI + '<svg class="kbatt" width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect class="isi" x="2" y="2" width="15" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" opacity=".4"/></svg>';
 })();
