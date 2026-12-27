@@ -138,3 +138,14 @@ Catatan: WhatsApp saat ini tiga tab (Panggilan, Komunitas, Chat).
 ## Pembaruan 26 (27 Des 2026)
 - Telepon +21/T06 dan Part 2 sudah dibuat, belum dites di HP.
 - Berikutnya: tes HP, samakan tampilan Part 2 dengan Part 1, foto asli.
+
+## Pembaruan 27 (27 Des 2026)
+- Sumber utama: Story Foundation v7 dan isi HP draf 16. Part 1 disinkronkan; detail di CHANGELOG.md.
+- Disetujui: detail lama yang tidak bertentangan dipertahankan.
+- Berikutnya: tes HP, notifikasi lock screen, anomali baterai, Part 2 berlayout HP.
+
+## Pembaruan 28
+- Part 2 memakai mesin HP Part 1. Berikutnya: tes penuh di HP, anomali baterai/jam, layout per app.
+
+## Pembaruan 29
+- Satu halaman (index.html) untuk Part 1 dan 2. Tersisa: perombakan layout per app, foto asli.

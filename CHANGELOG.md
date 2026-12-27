@@ -1,3 +1,43 @@
+## Pembaruan 29 (27 Des 2026)
+
+**Perubahan**
+- Satu HP: part2.html dihapus, Part 2 berjalan di index.html (STORY.part).
+- Passcode hanya saat pertama dibuka/dimuat dan saat HP Part 2 menyala, tidak saat pindah bab.
+- H+56 dan H+74: Ranu mengetik lalu menghapus. Jam membeku saat anomali mulai +21, baterai membeku di 63%.
+- Placeholder wallpaper Part 2 (isi `WALL` di js/p2.js). Acara kalender hari itu muncul di lock screen dan widget.
+- Chat Oris H+57 yang tidak muncul sudah diperbaiki. File tak terpakai dihapus.
+
+**Belum**
+- Layout tiap app belum dirombak penuh ala HP-Kino. Foto wallpaper Part 2 asli belum ada.
+
+## Pembaruan 28 (27 Des 2026)
+
+**Perubahan**
+- Part 2 dirombak: memakai mesin dan layout HP yang sama dengan Part 1 (part2.html, js/p2.js). js/part2.js dan css/part2.css tidak dipakai lagi.
+- Lock screen awal Part 1 dan Part 2 memakai notifikasi sesuai draf.
+
+**Perlu dicek di HP** (`?reset`)
+- [ ] Main penuh dari Part 1 sampai ending Part 2.
+
+**Belum**
+- Teks H+74 yang diketik lalu dihapus, anomali baterai/jam beku, wallpaper motor Part 2, perapian layout per app ala HP-Kino.
+
+## Pembaruan 27 (27 Des 2026)
+
+**Perubahan**
+- Chat W01–W12, telepon, dan memo suara disalin ulang dari draf 16. Memo spesial versi baru, muncul Day +18.
+- Bab baru: +18, +23, +24, +26. Ganti nama +24, chat hilang +26, telepon asing +23 tanpa nama.
+- Musik menampilkan judul asli. P24 tidak lagi memakai foto futsal. Angka jam alarm dan Kesehatan yang tidak ada di draf jadi "—". "Le" jadi "Tong" di Part 2.
+
+**Perlu dicek di HP** (wajib buka dengan `?reset`)
+- [ ] Balas chat dan tombol Tidur di semua bab.
+- [ ] Dering +21 dan +23, terima sampai selesai.
+- [ ] Chat Oyisku di +26 dan +27.
+
+**Belum**
+- Notifikasi lock screen masih diisi pesan WhatsApp terbaru, belum sesuai draf.
+- Anomali baterai beku, Part 2 ke mesin HP yang sama, perapian layout HP-Kino, isi Part 2 selain sapaan.
+
 ## Pembaruan 26 (27 Des 2026)
 
 **Perubahan**
