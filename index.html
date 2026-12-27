@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>iPhone Ranu</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/phone.css">
+  <link rel="stylesheet" href="css/lockscreen.css">
+  <link rel="stylesheet" href="css/homescreen.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/photos.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/kino.css">
+  <link rel="stylesheet" href="css/social.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/app-192.png">
+</head>
+<body>
+  <main id="stage">
+    <div id="deviceGroup">
+      <div id="phone">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="dynamic-island" aria-hidden="true"></div>
+
+            <div class="status-bar">
+              <span id="statusTime">09:41</span>
+              <div class="status-icons" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M2 20V13M7 20V10M12 20V7M17 20V4" /></svg>
+                <svg viewBox="0 0 24 24"><path d="M2 8C7 3 17 3 22 8M5 12C9 8 15 8 19 12M9 16C11 14 13 14 15 16"/><circle cx="12" cy="20" r="1"/></svg>
+                <span class="battery"><i></i></span>
+              </div>
+            </div>
+
+            <!-- Wadah stacked layers & animasi keluar (HP-Kino) -->
+            <div id="layers" aria-live="polite"></div>
+            <div id="exits" aria-hidden="true"></div>
+            <div id="toasts" aria-live="assertive"></div>
+
+            <div id="homeBar" aria-label="Home"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="js/screens.js"></script>
+  <script src="js/time.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/lockscreen.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/apps.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/keyboard.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/features.js"></script>
+  <script src="js/icon-library.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/gestures.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/suasana.js"></script>
+  <script src="js/kino.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/transkrip.js"></script>
+  <script src="js/memo.js"></script>
+  <script src="js/call.js"></script>
+</body>
+</html>
