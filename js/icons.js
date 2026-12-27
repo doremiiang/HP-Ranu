@@ -28,5 +28,5 @@
   setInterval(() => { pasang('clock'); pasang('calendar'); }, 1000);
 
   const s = SVGLIB.STATUS;
-  document.querySelector('.status-icons').innerHTML = s.signal + s.wifi + s.battery(.75);
+  document.querySelector('.status-icons').innerHTML = s.signal + s.wifi + '<span class="battery"></span>';
 })();

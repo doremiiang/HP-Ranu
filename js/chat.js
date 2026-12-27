@@ -86,7 +86,7 @@
     communities: 'M3 5h18v12H8l-5 4zM8 9h8M8 13h5',
     chats: 'M4 5h16v11H9l-5 4z'
   };
-  const tabs = () => `<nav class="wa-tabs">${[['calls','Panggilan'],['communities','Komunitas'],['chats','Chat']].map(([k,v]) => `<button data-tab="${k}" class="${tab===k?'on':''}">${ic(TAB_ICON[k])}<span>${v}</span></button>`).join('')}</nav>`;
+  const tabs = () => `<nav class="wa-tabs">${[['calls','Panggilan'],['communities','Komunitas'],['chats','Chats']].map(([k,v]) => `<button data-tab="${k}" class="${tab===k?'on':''}">${ic(TAB_ICON[k])}<span>${v}</span></button>`).join('')}</nav>`;
   const head = (title, actions='') => `<div class="wa-head"><h1>${title}</h1><div class="wa-actions">${actions}</div></div>`;
   function calls() {
     const done = CALLS.filter(x => Date.parse(x.at) <= +now()).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
@@ -99,7 +99,7 @@
   function list() {
     const rows = CHATS.map(c => ({ c, m: visible(c).pop() || (pending(c) ? { t: +now(), text: '' } : null), n: unread(c) })).filter(r => r.m)
       .sort((a, b) => (b.c.pin || 0) - (a.c.pin || 0) || b.m.t - a.m.t);
-    return `<div class="wa-head"><h1>Chat</h1>${ic('M10 4a6 6 0 100 12 6 6 0 000-12zm4.500 10.500L20 20')}${ic('M4 20l1-4L16 5l3 3L8 19z')}</div><input class="wa-search" type="search" placeholder="Cari" aria-label="Cari chat"><div class="wa-list">` + rows.map(({ c, m, n }) =>
+    return `<div class="wa-head"><h1>Chats</h1>${ic('M10 4a6 6 0 100 12 6 6 0 000-12zm4.500 10.500L20 20')}${ic('M4 20l1-4L16 5l3 3L8 19z')}</div><input class="wa-search" type="search" placeholder="Cari" aria-label="Cari chat"><div class="wa-list">` + rows.map(({ c, m, n }) =>
       `<button class="wa-row" data-chat="${c.id}">${av(c)}
        <span class="rt"><span class="r1"><b>${esc(c.name)}</b><time>${hm(m.t)}</time></span>
        <span class="r2"><span>${pending(c) ? `<em>Draf:</em> ${esc(pending(c).text)}` : esc(m.text)}</span>${n ? `<i>${n}</i>` : ''}</span></span></button>`).join('') + `</div>` + tabs();
@@ -124,9 +124,9 @@
       const head = sep || kunci !== prev;
       prev = kunci;
       const read = !them && shown.some(x => x.from === 'them' && x.show > m.show);
-      return `${sep}<div class="km ${them ? '' : 'me'} ${head ? 'head' : ''}">${them && GRUP.includes(c.id) ? (head ? av(g ? { name: nama } : c) : '<span class="gap"></span>') : ''}<div class="col">${them && head && GRUP.includes(c.id) ? `<span class="who" style="color:${hue(nama)}">${esc(nama)}</span>` : ''}<div class="line"><div class="bub ${them ? '' : 'me'}">${isi(teks)}</div>${m.from === 'ghost' ? '' : `<time>${them ? '' : tick2(read)}${hm(m.t)}</time>`}</div></div></div>`;
+      return `${sep}<div class="km ${them ? '' : 'me'} ${head ? 'head' : ''}">${them && GRUP.includes(c.id) ? (head ? av(g ? { name: nama } : c) : '<span class="gap"></span>') : ''}<div class="col">${them && head && GRUP.includes(c.id) ? `<span class="who" style="color:${hue(nama)}">${esc(nama)}</span>` : ''}<div class="line"><div class="bub ${them ? '' : 'me'}">${isi(teks)}${m.from === 'ghost' ? '' : `<time>${hm(m.t)}${them ? '' : tick2(read)}</time>`}</div></div></div></div>`;
     }).join('');
-    return `<div class="wa-nav"><button data-back aria-label="Kembali">‹</button>${av(c)}<h2>${esc(c.name)}<small>${typing ? 'mengetik…' : shown.some(m => m.from === 'them' && now() - m.show < 120000) ? 'online' : ''}</small></h2></div>
+    return `<div class="wa-nav"><button data-back aria-label="Kembali">‹</button>${av(c)}<span class="wa-pill" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4"/></svg><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2c1 3 3 5 6 6l2-3 4 2v4c-9 1-16-6-15-16z"/></svg></span><h2>${esc(c.name)}<small>${typing ? 'mengetik…' : shown.some(m => m.from === 'them' && now() - m.show < 120000) ? 'online' : ''}</small></h2></div>
       <div class="wa-msgs">${bubbles}${typing ? '<div class="bub typing"><i></i><i></i><i></i></div>' : ''}</div>
       <div class="wa-reply">${q && !typing ? q.ask.opsi.map((o, i) =>
         `<button data-ask="${q.ask.id}" data-i="${i}">${esc(o.teks)}</button>`).join('') : draft ? '<button class="wa-input" data-type>Ketuk untuk membalas</button>' + MIC : '<span>Pesan</span>' + MIC}</div>`;

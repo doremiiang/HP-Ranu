@@ -21,8 +21,8 @@
     // baterai turun pelan; mulai Day +21 angkanya membeku
     const beku = !PART2 && DAY >= 21, pct = beku ? 63 : Math.max(20, 84 - Math.floor(STORY.ms / 60000));
     let b = document.querySelector('.bpct');
-    if (!b) { document.querySelector('.status-icons').insertAdjacentHTML('beforeend', '<em class="bpct"></em>'); b = document.querySelector('.bpct'); }
-    b.textContent = pct + '%';
+    if (!b) { document.querySelector('.status-icons .battery').insertAdjacentHTML('beforeend', '<em class="bpct"></em>'); b = document.querySelector('.bpct'); }
+    b.textContent = pct;
   }
   updateClock();
   setInterval(updateClock, 1000);
