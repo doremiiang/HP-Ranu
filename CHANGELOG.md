@@ -1,3 +1,16 @@
+## Pembaruan 35 (27 Des 2026)
+
+**Perubahan**
+- Balon chat bentuk iOS dengan ekor melengkung (putih/hijau).
+- Lockscreen: jam font condensed (assets/fonts) dengan titik dua; senter dan kamera lebih besar dan lebih rendah.
+- Baterai tanpa angka di semua hari, termasuk saat anomali (tetap beku di 63%, hampir tak terlihat).
+- Membuka chat Oyisku lewat notifikasi kini terhitung dibaca.
+
+**Day +21 (tanggal cerita):** tombol Tidur muncul setelah 1) chat Oyisku dibuka dan dibalas sampai habis, 2) kembali ke home, tunggu 8 detik, Terima panggilan, tunggu selesai.
+
+**Cek:** petunjuk baterai beku mau dikembalikan atau tidak; perlu pengingat untuk pembaca atau tidak.
+**Berikutnya:** tes di HP.
+
 ## Pembaruan 34 (27 Des 2026)
 
 **Perubahan**
