@@ -1,6 +1,17 @@
 # Ringkasan Serah Terima Proyek
 Diperbarui: 26 Des 2026
 
+## Pembaruan 36 (27 Des 2026)
+
+**Perubahan**
+- Lockscreen (jam, tanggal, senter, kamera) dan status bar memakai SVG serta ukuran HP-Kino.
+- Widget Lacak bergaya HP-Kino; nama dan lokasi dari data Lacak yang sudah ada (ikut hari cerita).
+- Ikon Safari tidak diubah: sudah identik dengan HP-Kino.
+- Font assets/fonts/barlow-condensed-latin-600-normal.woff2 tidak dipakai lagi (boleh dihapus).
+
+**Cek:** widget Lacak sebelum dan sesudah Day +21; apa yang dimaksud soal ikon Safari.
+**Berikutnya:** tes di HP.
+
 ## Pembaruan 35 (27 Des 2026)
 
 **Perubahan**
