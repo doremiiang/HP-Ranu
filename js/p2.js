@@ -44,7 +44,7 @@
   window.LOCK0 = P2.notif.map(([a, b]) => note({ Wisesa: 'wisesa', Ibu: 'adiwangsa' }[a] || '', a, b)).join('');
 
   // Wallpaper: isi dengan path foto asli (mis. 'assets/wallpapers/p2-home.jpg'). Kosong = placeholder.
-  const WALL = { lock: '', home: '' };
+  const WALL = { lock: 'assets/wallpapers/lockscreen2.jpg', home: 'assets/wallpapers/homescreen2.jpg' };
   const ph = t => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="393" height="852"><rect width="393" height="852" fill="#2f3b45"/><text x="196" y="${t.startsWith("motor") ? 640 : 280}" fill="#fff" font-family="sans-serif" font-size="17" text-anchor="middle">Placeholder: ${t}</text></svg>`);
   const lockBg = WALL.lock || ph('foto nongkrong'), homeBg = WALL.home || ph('motor di parkiran kampus');
   document.head.insertAdjacentHTML('beforeend', `<style>.lock-wallpaper,.passcode-screen::before{background-image:url("${lockBg}")!important}.home-wallpaper{background-image:url("${homeBg}")!important}</style>`);
