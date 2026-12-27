@@ -12,3 +12,30 @@
 .music .song:nth-child(n) .sart{background:linear-gradient(135deg,#fa2d48,#5856d6)}
 .music .song:nth-child(even) .sart{background:linear-gradient(135deg,#0a84ff,#30d158)}
 .lalt:empty{display:none}.body [hidden]{display:none!important}
+
+/* baterai: angka di dalam ikon */
+.status-icons .battery{display:flex;align-items:center;justify-content:center;width:26px;height:13px;padding:0;border:0;border-radius:4px;background:#77777c!important}
+.status-icons .battery i,.status-icons .battery svg{display:none}
+.status-icons .battery .bpct{margin:0;font:700 10px/1 sans-serif;color:#fff;background:none!important}
+/* ruang chat */
+.wa-nav{display:flex;align-items:center;gap:8px;background:rgba(245,245,245,.92)}
+.wa-nav [data-back]{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#000;border:0;box-shadow:0 1px 4px #0002;font-size:28px;line-height:1;padding:0}
+.wa-nav h2{order:0;flex:1;min-width:0;text-align:left;color:#000}
+.wa-pill{order:1;display:flex;gap:18px;padding:9px 14px;border-radius:22px;background:#fff;box-shadow:0 1px 4px #0002}
+.wa-pill svg{width:21px;height:21px;fill:none;stroke:#000;stroke-width:1.7;stroke-linejoin:round}
+.wa-msgs .wa-day{align-self:center;background:#fff;color:#000;font-weight:600;font-size:13px;padding:3px 22px;border-radius:12px;margin:12px 0 4px}
+.wa-msgs .km .bub{position:relative;border-radius:18px;font-size:16px;padding:8px 12px}
+.wa-msgs .km .bub.me{background:#d8ecfd}
+.wa-msgs .km.head .bub{border-radius:18px}
+.wa-msgs .km .col{max-width:82%}
+.wa-msgs .km .bub time{float:right;margin:9px -3px -4px 10px;padding:0;font-size:11px;color:#8a8a8e}
+.wa-msgs .km .bub time svg{margin-left:3px;vertical-align:-2px}
+.wa-msgs .km.head .bub::after{content:"";position:absolute;bottom:0;left:-5px;width:12px;height:14px;background:#fff;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.wa-msgs .km.head .bub.me::after{left:auto;right:-5px;background:#d8ecfd;clip-path:polygon(0 0,100% 100%,0 100%)}
+.wa-reply{align-items:center;gap:8px}
+.wa-reply:has(.wa-input,>span)::before{content:"+";flex:none;width:38px;height:38px;border-radius:50%;background:#fff;color:#000;font:300 28px/36px sans-serif;text-align:center;box-shadow:0 1px 4px #0002}
+.wa-reply>span,.wa-reply .wa-input{flex:1;text-align:left;background:#fff;border-radius:20px;padding:9px 14px}
+.wa-reply>svg{flex:none;box-sizing:border-box;width:38px;height:38px;padding:8px;border-radius:50%;background:#1f6fe5;color:#fff;stroke:#fff}
+.status-icons .battery::after{background:#77777c!important}
+.wa-reply>svg{order:2;background:#1f6fe5!important}
+.wa-reply:has(.wa-input,>span)::after{content:"";order:1;flex:none;width:38px;height:38px;border-radius:50%;box-shadow:0 1px 4px #0002;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M3 8h4l2-3h6l2 3h4v11H3z'/%3E%3Ccircle cx='12' cy='13' r='3.5'/%3E%3C/svg%3E") center/22px no-repeat}
