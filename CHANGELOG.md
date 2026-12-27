@@ -1,3 +1,12 @@
+## Pembaruan 31 (27 Des 2026)
+
+**Perubahan**
+- js/layout.js dan css/layout.css: kolom cari (Telepon, Mail, Catatan, Safari, Rekaman, Musik, Pengaturan), tab bawah Telepon dan Jam (termasuk Stopwatch), mini player Musik (tanpa audio), footer Mail dan Catatan.
+- Wallpaper Part 2 dipasang.
+
+**Belum**
+- Layout WhatsApp, Instagram, X, Foto, Kalender, Kamera, Cuaca, YouTube, Kesehatan, Lacak belum dirombak. Audit isi per bab dan tes sampai ending belum.
+
 ## Pembaruan 30 (27 Des 2026)
 
 **Perubahan**
