@@ -91,6 +91,9 @@ const CHATS = [
 
 // ---- Foto. Punya file aslinya? Taruh di assets/img/ lalu daftarkan ID dan nama filenya di FOTO.
 const FOTO = {
+  'Pap manyun': 'pap oris imut',
+  'Layar penuh track': 'wildan bikin lagu',
+  'Mixer, jam 4 pagi': 'wildan di studio',
   P09: 'saka pake kostum saturnus',
   P32: 'foto baju hanbok',
   P59: 'adik kesyill',
@@ -108,7 +111,7 @@ const FOTO = {
 };
 const RAW = `-2484|Foto pertama berdua, miring;-2118|Tangan bercincin di atas berkas;-1824|Tangan kecil. Halo;-1459|Krim kue di hidung;-292|Oris pura-pura baca bon;-132|Gudeg, Saka ketiduran;-40|Kopi dingin, gantungan kuning;-6|Resep sup, roket;0|Saka jadi Saturnus;0|Bekal nasi beruang. Laporan;2|Tiup lilin;10|Meja makan, empat kursi;-2400|Oris tertawa, buram;-2118|Habis akad, dasi miring;-1900|Bayangan di trotoar;-700|Oris ketiduran pegang stylus;-200|Selfie di lift;-60|Oris pakai kaus Ranu;-14|Pap manyun;-1700|Saka tidur di dada Ayah;-1500|Merangkak ke kamera;-1200|Pakai sepatu Ayah;-800|Coretan di tembok;-400|Seragam pertama;-90|Selfie dahi;-30|Menyusun planet;-9|Lutut merah, es krim;-1|Hafalan pakai cincin;2|Sepeda baru;-2000|Meja dua keluarga;-1400|Digendong Kakek;-900|Foto keluarga pakai hanbok;-500|Lebaran;-100|Cabai Bapak;8|Rawon, satu kursi buram;-132|Papan stasiun;-132|Jendela kereta;-132|Saka di kaca;-131|Becak;-131|Malioboro;-131|Menawar kaus;-130|Candi, payung kuning;-130|Es krim meleleh;-129|Koper pulang;-45|Harga kartu Pokémon;-25|Jadwal TK;-10|Cara betulkan tali tas;-3|Rundown Luar Angkasa;13|Jadwal planetarium;-19|Remote AC;-15|Struk, galon lupa;-12|Makan siang kantor;-8|Macet;-4|Nasi padang;-2|Foto jempol;1|Balon;6|Saka tidur melintang;11|Lampu lorong, terang sekali;-1450|Adik kesyill;-1250|Lagi mau pesen mam;-1100|Lagi megang bola basket;-1000|Megang bola lagi;-950|Random difotoin;-850|Rebahan di lantai;-700|Papa gendong Saka;-600|Wle, lagi ngemil;-500|Duduk melongo;-200|Dede gaya;-80|Gaya tengil;-60|Tangan Ayah di paha Papa`;
 // gambar sementara; dipakai Foto, Instagram, dan Kamera
-const fotoSrc = (id, ket) => FOTO[id] ? encodeURI(`assets/img/${FOTO[id]}.jpg`) : 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#c9cede"/><text x="200" y="190" font-size="40" text-anchor="middle" fill="#2a2f4a">${id}</text><text x="200" y="240" font-size="22" text-anchor="middle" fill="#2a2f4a">${ket}</text></svg>`);
+const fotoSrc = (id, ket) => (FOTO[id] || FOTO[ket]) ? encodeURI(`assets/img/${FOTO[id] || FOTO[ket]}.jpg`) : 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#c9cede"/><text x="200" y="190" font-size="40" text-anchor="middle" fill="#2a2f4a">${id}</text><text x="200" y="240" font-size="22" text-anchor="middle" fill="#2a2f4a">${ket}</text></svg>`);
 // album -> daftar ID foto. Video: V01-V03.
 const ids = s => s.split(' ').map(x => x.includes('-') ? x.split('-') : [x]).flatMap(([a, b]) => b ? Array.from({ length: b - a + 1 }, (_, i) => +a + i) : [+a]).map(n => 'P' + String(n).padStart(2, '0'));
 const ALBUMS = {

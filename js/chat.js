@@ -65,6 +65,8 @@
   const GRUP = ['kecil', 'adiwangsa', 'karsa', 'tk', 'tim', 'pojok', 'geng'];
   // stiker, foto, video, dan voice note tampil sebagai media, bukan teks dalam kurung
   function isi(t) {
+    const f = t.match(/^\[foto oris pegang bunga mawar\]\s*([\s\S]*)$/i);
+    if (f) return `<img class="wa-photo" src="assets/img/oris%20with%20mawar.jpg" alt="Foto Oris pegang bunga mawar">${esc(f[1])}`;
     if (/^(\[stiker[^\]]*\]\s*)+$/.test(t)) return `<span class="stk">${t.includes('nangis') ? '😭' : ['🪐', '🚀', '⭐'].slice(0, t.match(/\[/g).length).join('')}</span>`;
     const m = t.match(/^\[(foto|video|voice note)[ :]*([^\]]*)\]\s*([\s\S]*)$/);
     if (!m) return esc(t);
@@ -114,20 +116,28 @@
     const draft = pending(c);
     const q = [...shown].reverse().find(m => m.ask && !save.ans[m.ask.id]);
     let day = '', prev = '';
-    const bubbles = shown.filter(m => m.from !== 'ghost' || flash(c, m)).map(m => {
+    const list = shown.filter(m => m.from !== 'ghost' || flash(c, m));
+    const grup = GRUP.includes(c.id);
+    const siapa = m => m.from === 'me' ? 'me' : (grup && (m.text.match(/^([^:\n\[]{1,24}):\s/) || [])[1]) || c.name;
+    const hari = m => new Date(m.t).toDateString();
+    // subjudul grup: hanya nama yang pesannya sudah terlihat (tanpa spoiler)
+    const anggota = grup ? [...new Set(list.filter(m => m.from !== 'me').map(siapa).map(n => n.replace(/^~/, '')))].join(', ') : '';
+    const bubbles = list.map((m, i) => {
       const d = new Date(m.t).toLocaleDateString('id-ID', { day: 'numeric', month: 'long' });
-      const sep = d !== day ? `<div class="wa-day">${day = d}</div>` : '';
+      const label = new Date(m.t).toDateString() === new Date(+now()).toDateString() ? 'Hari ini' : d;
+      const sep = d !== day ? `<div class="wa-day">${(day = d, label)}</div>` : '';
       const them = m.from !== 'me';
       const g = them && GRUP.includes(c.id) && m.text.match(/^([^:\n\[]{1,24}):\s+([\s\S]*)$/);
       const nama = g ? g[1] : c.name, teks = g ? g[2] : m.text;
       const kunci = them ? m.from + nama : 'me';
       const head = sep || kunci !== prev;
       prev = kunci;
+      const next = list[i + 1], tail = !next || siapa(next) !== siapa(m) || hari(next) !== hari(m);
       const read = !them && shown.some(x => x.from === 'them' && x.show > m.show);
-      return `${sep}<div class="km ${them ? '' : 'me'} ${head ? 'head' : ''}">${them && GRUP.includes(c.id) ? (head ? av(g ? { name: nama } : c) : '<span class="gap"></span>') : ''}<div class="col">${them && head && GRUP.includes(c.id) ? `<span class="who" style="color:${hue(nama)}">${esc(nama)}</span>` : ''}<div class="line"><div class="bub ${them ? '' : 'me'}">${isi(teks)}${m.from === 'ghost' ? '' : `<time>${hm(m.t)}${them ? '' : tick2(read)}</time>`}</div></div></div></div>`;
+      return `${sep}<div class="km ${them ? '' : 'me'} ${head ? 'head' : ''} ${tail ? 'tail' : ''}">${them && grup ? (tail ? av(g ? { name: nama } : c) : '<span class="gap"></span>') : ''}<div class="col"><div class="line"><div class="bub ${them ? '' : 'me'}">${them && head && grup ? `<span class="who" style="color:${hue(nama)}">${esc(nama)}</span>` : ''}${isi(teks)}${m.from === 'ghost' ? '' : `<time>${hm(m.t)}${them ? '' : tick2(read)}</time>`}</div></div></div></div>`;
     }).join('');
-    return `<div class="wa-nav"><button data-back aria-label="Kembali">‹</button>${av(c)}<span class="wa-pill" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4"/></svg><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2c1 3 3 5 6 6l2-3 4 2v4c-9 1-16-6-15-16z"/></svg></span><h2>${esc(c.name)}<small>${typing ? 'mengetik…' : shown.some(m => m.from === 'them' && now() - m.show < 120000) ? 'online' : ''}</small></h2></div>
-      <div class="wa-msgs">${bubbles}${typing ? '<div class="bub typing"><i></i><i></i><i></i></div>' : ''}</div>
+    return `<div class="wa-nav"><button data-back aria-label="Kembali">‹</button>${av(c)}<span class="wa-pill" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4"/></svg><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span><h2>${esc(c.name)}<small>${typing ? 'mengetik…' : shown.some(m => m.from === 'them' && now() - m.show < 120000) ? 'online' : anggota ? esc(anggota) : ''}</small></h2></div>
+      <div class="wa-msgs"><div class="wa-e2e">🔒 Pesan dan panggilan terenkripsi secara end-to-end. Hanya orang dalam chat ini yang dapat membaca, mendengarkan, atau membagikannya.</div>${bubbles}${typing ? '<div class="bub typing"><i></i><i></i><i></i></div>' : ''}</div>
       <div class="wa-reply">${q && !typing ? q.ask.opsi.map((o, i) =>
         `<button data-ask="${q.ask.id}" data-i="${i}">${esc(o.teks)}</button>`).join('') : draft ? '<button class="wa-input" data-type>Ketuk untuk membalas</button>' + MIC : '<span>Pesan</span>' + MIC}</div>`;
   }
