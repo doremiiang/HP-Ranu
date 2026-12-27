@@ -63,3 +63,27 @@
 #chatRoot .wa-reply>svg{background:#4f9e5b!important}
 #chatRoot .wa-reply>span,#chatRoot .wa-reply .wa-input{border:1px solid #ccc;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M14 21H8a5 5 0 01-5-5V8a5 5 0 015-5h8a5 5 0 015 5v6zM14 21v-3a4 4 0 014-4h3'/%3E%3C/svg%3E") right 10px center/20px no-repeat}
 #chatRoot .wa-reply .mic{order:2;background:#4f9e5b}
+
+/* status bar, lockscreen, dan tab bawah sesuai referensi */
+#statusTime{font-weight:700;font-size:17px}
+.phone-screen .status-icons .battery{background:transparent!important;border:1px solid currentColor;width:25px;height:13px;padding:1.500px;justify-content:flex-start;border-radius:4px;opacity:1}
+.phone-screen .status-icons .battery::before{content:"";width:var(--isi,75%);height:100%;border-radius:2px;background:currentColor}
+.phone-screen .status-icons .battery::after{background:currentColor!important}
+.status-icons .battery .bpct{display:none}
+.phone-screen .status-icons .battery.beku{justify-content:center;background:#77777c!important;border-color:transparent}
+.status-icons .battery.beku::before{content:none}
+.status-icons .battery.beku .bpct{display:block}
+.phone-screen:has(#lockScreen:not(.unlocked)) #statusTime{font-size:0}
+.phone-screen:has(#lockScreen:not(.unlocked)) #statusTime::after{content:"Ranu";font-size:12px;font-weight:500}
+.phone-screen:has(#lockScreen:not(.unlocked)) .dynamic-island::before{content:"🔒";position:absolute;right:100%;margin-right:5px;top:50%;transform:translateY(-50%);font-size:10px;filter:grayscale(1) brightness(3)}
+.lock-clock{top:62px}
+.lock-clock p{font-weight:600}
+.lock-clock h1{font-size:92px;font-weight:600;letter-spacing:-3px;font-stretch:condensed;color:#ffffff8c;transform:scaleY(1.4);transform-origin:top}
+.lock-shortcuts button{display:grid;place-items:center;background:#1c1c1e99}
+.lock-shortcuts button svg{width:22px;height:22px;fill:#fff!important;stroke:none!important;fill-rule:evenodd}
+#chatRoot .wa-tabs{background:#f6f6f6;border-top:.5px solid #c6c6c8}
+#chatRoot .wa-tabs button{position:relative;color:#8a8a8e;font-size:10px}
+#chatRoot .wa-tabs button.on{color:#000;font-weight:700}
+#chatRoot .wa-tabs svg{width:26px;height:26px}
+#chatRoot .wa-tabs .on[data-tab=chats] svg{fill:#000;stroke:#000}
+#chatRoot .wa-tabs i{position:absolute;top:-4px;left:calc(50% + 5px);min-width:18px;padding:1px 4px;border-radius:9px;background:#1daa61;color:#fff;font:600 11px/16px sans-serif}
