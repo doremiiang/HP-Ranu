@@ -1,3 +1,13 @@
+## Pembaruan 37 (27 Des 2026)
+
+**Perubahan**
+- Ikon Safari memakai gambar dari pemilik (assets/icons/safari.png).
+- Lockscreen: "Ranu" dan gembok dihapus, kiri atas menampilkan jam.
+- Jam dan tanggal lockscreen diturunkan.
+
+**Cek:** posisi jam dan ikon Safari di HP.
+**Berikutnya:** menunggu cek pemilik.
+
 ## Pembaruan 36 (27 Des 2026)
 
 **Perubahan**
